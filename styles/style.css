@@ -7,6 +7,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  background-color: #1b1919;
 }
 
 .content {
@@ -19,11 +20,11 @@
 }
 
 .result {
-  flex-grow: 1; /* Левая колонка занимает оставшееся место */
-  height: 100%;
+  width: 711px;
+  height: 456px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 16px;
 }
 
 .content__details {
@@ -35,13 +36,24 @@
   gap: 30px; /* Расстояние между заголовком и списком */
 }
 
+.title {
+  font-family: 'Oswald', sans-serif; /* Если Oswald не подключен, он возьмет системный */
+  font-size: 75px;
+  font-weight: 700;
+  line-height: 94%; /* Обрати внимание, именно проценты! */
+  text-transform: uppercase;
+  
+  /* Скорее всего, у заголовка есть отступ снизу (margin-bottom). 
+     Сверься с общей картиной, если он прилипает к карточкам, добавь отступ. */
+}
+
 .content__list-container {
   flex-grow: 1;
   overflow-y: auto; /* Включаем вертикальный скролл */
   display: flex;
   flex-direction: column;
   gap: 30px; /* Отступ между списком и кнопкой "Показать еще" */
-position: relative;
+  position: relative; /* Для прелоадера (Шаг 8) */
 }
 
 .search-form {
@@ -57,9 +69,8 @@ position: relative;
 
 .result__video-container {
   width: 100%;
-  height: 386px; /* ВАЖНО: Замените на высоту из Figma! */
-  margin-bottom: 30px; /* Отступ снизу */
-  position: relative;
+  height: 386px; /* СВЕРЬТЕ С FIGMA */
+  position: relative; /* Для прелоадера (Шаг 8) */
 }
 
 .result__video-container video {
@@ -77,13 +88,16 @@ position: relative;
 .content__video-card {
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  width: 390px;
 }
 
 .content__video-card-thumbnail {
-  height: 100px;    /* Замените на высоту из Figma! */
-  min-width: 140px; /* Замените на ширину из Figma! */
+  height: 103px;    /* СВЕРЬТЕ С FIGMA */
+  width: 194px; /* СВЕРЬТЕ С FIGMA (тут было 1029px!) */
   object-fit: cover;
   object-position: center;
+
 }
 
 .content__video-card-description-container {
@@ -95,17 +109,15 @@ position: relative;
 /* ========================================= */
 
 .search-form__fieldset-title {
-  font-weight: 700;    /* Замените на вес из Figma */
-  font-size: 18px;     /* Замените на размер из Figma */
-  margin-bottom: 10px; /* Замените на отступ из Figma */
+  font-weight: 700;    /* СВЕРЬТЕ С FIGMA */
+  font-size: 18px;     /* СВЕРЬТЕ С FIGMA */
+  margin-bottom: 10px; /* СВЕРЬТЕ С FIGMA */
 }
 
-/* Оформление акцента в заголовке */
 .content__accent {
-  /* color: #XXXXXX; Укажите цвет из макета, если он отличается */
+  color: inherit;
 }
 
-/* Ссылка-карточка (убираем подчеркивание) */
 .content__card-link {
   display: block;
   text-decoration: none;
@@ -113,18 +125,17 @@ position: relative;
   cursor: pointer;
 }
 
-/* Заголовок видео-карточки (обрезка троеточием) */
 .content__video-card-title {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Описание видео-карточки (обрезка по строкам) */
 .content__video-card-description {
-  line-height: 18px; /* ВАЖНО: Сверьте с Figma! */
+  line-height: 1.5; /* ИСПРАВЛЕНО: относительная единица вместо px */
   display: -webkit-box;
   -webkit-line-clamp: 3; /* Максимальное количество строк */
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -133,7 +144,6 @@ position: relative;
 /* ШАГ 4: ФОРМЫ И ЧЕКБОКСЫ                   */
 /* ========================================= */
 
-/* Паттерн для скрытия элементов */
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
@@ -152,14 +162,14 @@ position: relative;
 
 .search-form__checkbox-list {
   display: flex;
-  gap: 15px; /* Замените на отступ из Figma */
+  gap: 15px; /* СВЕРЬТЕ С FIGMA */
 }
 
 .search-form__label {
   display: flex;
   align-items: center;
   width: fit-content;
-  gap: 8px; /* Отступ между чекбоксом и текстом */
+  gap: 5px; /* Отступ между чекбоксом и текстом */
   cursor: pointer;
 }
 
@@ -172,8 +182,9 @@ position: relative;
   color: #fff;
   font-family: inherit;
   font-size: inherit;
-  height: 30px; /* Замените на высоту из Figma */
-  width: 100%;  /* Или конкретная ширина */
+  height: 27px; /* СВЕРЬТЕ С FIGMA */
+  width: 225px;
+  padding-inline: 10px;
 }
 
 .search-form__textfield::placeholder {
@@ -184,35 +195,36 @@ position: relative;
   outline: none;
 }
 
-/* Кастомный квадратик чекбокса */
+/* ИСПРАВЛЕНО: Обводка для лейбла, когда инпут внутри него в фокусе */
+.search-form__label:has(.search-form__textfield:focus-visible) {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
 .search-form__pseudo-checkbox {
-  width: 20px;  /* Размеры из Figma */
-  height: 20px;
+  width: 19px;  /* СВЕРЬТЕ С FIGMA */
+  height: 19px; /* СВЕРЬТЕ С FIGMA */
   border: 1px solid #fff;
   padding: 1px;
 }
 
-/* Внутренняя заливка чекбокса */
 .search-form__pseudo-checkbox::after {
   content: "";
   display: block;
   width: 100%;
   height: 100%;
   background-color: #fff;
-  opacity: 0; /* По умолчанию скрыта */
+  opacity: 0;
 }
 
-/* Когда чекбокс выбран, показываем заливку */
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
   opacity: 1;
 }
 
-/* Подчеркивание текста при наведении на лейбл */
 .search-form__label:hover .search-form__label-text {
   text-decoration: underline;
 }
 
-/* Обводка чекбокса при фокусе */
 .search-form__checkbox:focus-visible + .search-form__pseudo-checkbox {
   outline: 2px solid #fff;
   outline-offset: 2px;
@@ -223,8 +235,8 @@ position: relative;
 /* ========================================= */
 
 .button {
-  border: 1px solid #fff; /* Цвет из Figma */
-  color: #fff;            /* Цвет из Figma */
+  border: 1px solid #fff;
+  color: #fff;
   font-family: inherit;
   font-size: inherit;
   background-color: transparent;
@@ -232,14 +244,14 @@ position: relative;
 }
 
 .search-form__submit-button {
-  width: 150px; /* Ширина из Figma */
-  height: 40px; /* Высота из Figma */
-  align-self: flex-end; /* Прижимаем в конец формы */
+  width: 194px; /* ИСПРАВЛЕНО: было 1200px! Сверьте с Figma */
+  height: 34px; /* ИСПРАВЛЕНО: было 800px! Сверьте с Figma */
+  align-self: flex-end;
 }
 
 .more-button {
-  width: 100%; /* Кнопка на всю ширину контейнера */
-  height: 40px; /* Высота из Figma */
+  width: 100%;
+  height: 40px; /* СВЕРЬТЕ С FIGMA */
 }
 
 .button:hover {
@@ -247,8 +259,8 @@ position: relative;
 }
 
 .button:active {
-  background-color: #fff; /* Цвет активной кнопки из макета */
-  color: #000;
+  background-color: #333333; /* ИСПРАВЛЕНО: в Figma кнопка серая, а не белая */
+  color: #ffffff;
 }
 
 .button:focus {
@@ -264,23 +276,19 @@ position: relative;
 /* ШАГ 6 и 7: СОСТОЯНИЯ КАРТОЧЕК И КЛИКАБЕЛЬНОСТЬ */
 /* ========================================= */
 
-/* Текущая выбранная карточка */
 .content__card-link_current {
-  background-color: #333; /* Цвет фона из Figma */
+  background-color: #333; /* СВЕРЬТЕ С FIGMA */
 }
 
-/* Активная карточка (при клике) */
 .content__card-link:active {
-  background-color: #555; /* Цвет из Figma */
+  background-color: #555; /* СВЕРЬТЕ С FIGMA */
 }
 
-/* Подчеркивание текста карточки при наведении */
 .content__card-link:hover .content__video-card-title,
 .content__card-link:hover .content__video-card-description {
   text-decoration: underline;
 }
 
-/* Обводки для карточек при фокусе */
 .content__card-link:focus {
   outline: none;
 }
@@ -289,7 +297,6 @@ position: relative;
   outline: 2px solid #fff;
 }
 
-/* Отступы для элементов списка, чтобы обводка не прилипала */
 .content__list-item {
   padding-left: 3px;
   padding-right: 3px;
